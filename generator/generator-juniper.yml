@@ -1,0 +1,57 @@
+---
+auths:
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  junosmx:
+    walk:
+      - ifInErrors
+      - ifOutErrors
+      - ifInDiscards
+      - ifOutDiscards
+      - ifHCInOctets
+      - ifHCOutOctets
+      - ifHCInUcastPkts
+      - ifHCOutUcastPkts
+      #- ifHCInMulticastPkts
+      #- ifHCOutMulticastPkts
+      - jnxFruState
+      - jnxFruTemp
+      - jnxBgpM2PrefixInPrefixesAccepted
+      - jnxBgpM2PrefixOutPrefixes
+      - jnxBgpM2PeerInUpdates
+      - jnxBgpM2PeerOutUpdates
+      #- jnxBgpM2PeerFsmEstablishedTrans
+      - jnxDomCurrentRxLaserPower
+      - jnxFWCounterByteCount
+      - jnxFWCounterPacketCount
+    lookups:
+      - source_indexes: [ ifIndex ]
+        lookup: ifName
+      - source_indexes: [ jnxFruContentsIndex, jnxFruL1Index, jnxFruL2Index, jnxFruL3Index ]
+        lookup:  jnxFruName
+      - source_indexes: [ jnxFruContentsIndex, jnxFruL1Index, jnxFruL2Index, jnxFruL3Index ]
+        lookup: jnxFruType
+      - source_indexes: [ jnxBgpM2PeerRoutingInstance, jnxBgpM2PeerLocalAddrType, jnxBgpM2PeerLocalAddr, jnxBgpM2PeerRemoteAddrType, jnxBgpM2PeerRemoteAddr ]
+        lookup: jnxBgpM2PeerLocalAddrType
+      - source_indexes: [ jnxBgpM2PeerRoutingInstance, jnxBgpM2PeerLocalAddr, jnxBgpM2PeerRemoteAddr ]
+        lookup:  jnxBgpM2PeerRemoteAs
+      - source_indexes: [ jnxBgpM2PeerRoutingInstance, jnxBgpM2PeerLocalAddr, jnxBgpM2PeerRemoteAddr ]
+        lookup:  jnxBgpM2PeerRemoteAs
+      - source_indexes: [ jnxBgpM2PeerRoutingInstance, jnxBgpM2PeerLocalAddr, jnxBgpM2PeerRemoteAddr ]
+        lookup: jnxBgpM2PeerIndex
+      - source_indexes: [ jnxFWCounterFilterName, jnxFWCounterName, jnxFWCounterType ]
+        lookup: jnxFWCounterDisplayFilterName
+      - source_indexes: [ jnxFWCounterFilterName, jnxFWCounterName, jnxFWCounterType ]
+        lookup: jnxFWCounterDisplayName
+    overrides:
+      jnxBgpM2PeerLocalAddr:
+        type: InetAddressMissingSize
+      jnxBgpM2PeerRemoteAddr:
+        type: InetAddressMissingSize
+      jnxDomCurrentRxLaserPower:
+        scale: 0.01

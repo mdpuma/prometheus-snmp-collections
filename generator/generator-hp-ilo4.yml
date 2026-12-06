@@ -1,0 +1,20 @@
+---
+auths:
+  public_v1:
+    version: 1
+  public_v2:
+    version: 2
+
+modules:
+  hpilo4:
+    walk:
+      - cpqHeTemperatureCelsius # temperature sensors
+      - cpqHeFltTolPowerSupplyCapacityUsed # powersupply used watts
+      - cpqHeFltTolPowerSupplyStatus # powersupply status
+      - cpqHeFltTolFanCondition # fan condition  INTEGER {other(1), ok(2), degraded(3), failed(4)}
+      - cpqDaAccelBattery # hp p420 battery
+      - cpqDaLogDrvStatus # hp logical drive status 
+#           INTEGER {other(1), ok(2), failed(3), unconfigured(4), recovering(5), readyForRebuild(6), rebuilding(7), wrongDrive(8), badConnect(9), overheating(10), shutdown(11), expanding(12), notAvailable(13), queuedForExpansion(14), multipathAccessDegraded(15), erasing(16), predictiveSpareRebuildReady(17), rapidParityInitInProgress(18), rapidParityInitPending(19), noAccessEncryptedNoCntlrKey(20), unencryptedToEncryptedInProgress(21), newLogDrvKeyRekeyInProgress(22), noAccessEncryptedCntlrEncryptnNotEnbld(23), unencryptedToEncryptedNotStarted(24), newLogDrvKeyRekeyRequestReceived(25) }
+    lookups:
+
+    overrides:

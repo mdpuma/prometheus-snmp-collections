@@ -1,0 +1,77 @@
+---
+groups:
+  - name: snmp_exporter
+    rules:
+    - alert: SNMP ILO4 Ambient temp High
+      expr: avg_over_time(cpqHeTemperatureCelsius{cpqHeTemperatureIndex="1"}[5m])>=30
+      labels:
+        severity: critical
+      annotations:
+        summary: "Instance [{{ $labels.instance }}] has cpqHeTemperatureCelsius {{ $labels.name }}: {{ $value }}"
+    
+    - alert: SNMP ILO4 Logical drive failure
+      expr: cpqDaLogDrvStatus != 2
+      labels:
+        severity: critical
+      annotations:
+        summary: "Instance [{{ $labels.instance }}] has cpqDaLogDrvStatus {{ $labels.name }}: {{ $value }}"
+    
+    - alert: SNMP ILO4 Fan condition
+      expr: cpqHeFltTolFanCondition > 2
+      labels:
+        severity: critical
+      annotations:
+        summary: "Instance [{{ $labels.instance }}] has cpqHeFltTolFanCondition {{ $labels.name }}: {{ $value }}"
+    
+    - alert: SNMP HP ILO4 Power Supply status
+      expr: cpqHeFltTolPowerSupplyStatus > 1
+      labels:
+        severity: critical
+      annotations:
+        summary: "Instance [{{ $labels.instance }}] has cpqHeFltTolPowerSupplyStatus {{ $labels.name }}: {{ $value }}"
+    
+    # DELL iDRAC
+    - alert: SNMP Dell iDRAC Ambient temp High
+      expr: avg by (instance) (temperatureProbeReading{temperatureProbeLocationName="System Board Inlet Temp"}) >=30
+      labels:
+        severity: critical
+      annotations:
+        summary: "Instance [{{ $labels.instance }}] has cpqHeTemperatureCelsius {{ $labels.name }}: {{ $value }}"
+
+    - alert: SNMP Dell iDRAC Logical drive failure
+      expr: virtualDiskState != 2
+      labels:
+        severity: critical
+      annotations:
+        summary: "Instance [{{ $labels.instance }}] has virtualDiskState {{ $labels.name }}: {{ $value }}"
+    
+    - alert: SNMP Dell iDRAC Fan condition
+      expr: coolingDeviceStatus != 3 
+      labels:
+        severity: critical
+      annotations:
+        summary: "Instance [{{ $labels.instance }}] has coolingDeviceStatus {{ $labels.name }}: {{ $value }}"
+
+    - alert: SNMP Dell iDRAC Power Supply status
+      expr: powerSupplyStatus != 3
+      labels:
+        severity: critical
+      annotations:
+        summary: "Instance [{{ $labels.instance }}] has powerSupplyStatus {{ $labels.name }}: {{ $value }}"
+
+
+    # Cisco SNMP
+    - alert: SNMP CISCO Catalyst FAN status
+      expr: ciscoEnvMonFanState{instance!="10.0.0.20"} > 1
+      labels:
+        severity: critical
+      annotations:
+        summary: "Instance [{{ $labels.instance }}] has ciscoEnvMonFanState {{ $labels.name }}: {{ $value }}"
+
+    - alert: SNMP CISCO Catalyst Power Supply status
+      expr: ciscoEnvMonSupplyState{instance!="10.0.0.20"} > 1
+      labels:
+        severity: critical
+      annotations:
+        summary: "Instance [{{ $labels.instance }}] has ciscoEnvMonSupplyState {{ $labels.name }}: {{ $value }}"
+

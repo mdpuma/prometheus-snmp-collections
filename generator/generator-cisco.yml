@@ -1,0 +1,54 @@
+---
+auths:
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  cisco:
+    walk:
+      - ifHCInOctets
+      - ifHCOutOctets
+      - ifHCInUcastPkts
+      - ifHCOutUcastPkts
+      - ifInErrors
+      - ifOutErrors
+      - ifInDiscards
+      - ifOutDiscards
+      - ciscoEnvMonFanState
+      - ciscoEnvMonSupplyState
+      - cpmCPUTotal1minRev
+      - ciscoMemoryPoolUsed
+      - ipCidrRouteNumber
+      - entSensorValue
+      - cbgpPeer2AcceptedPrefixes
+      - cbgpPeer2InUpdates
+      - cbgpPeer2OutUpdates
+      - cbgpPeer2FsmEstablishedTime
+      - ciscoBfdSessState
+      - ciscoEnvMonTemperatureStatusValue
+      #- ciscoBfdSessAddr
+
+    lookups:
+      - source_indexes: [ ciscoEnvMonFanStatusIndex ]
+        lookup: ciscoEnvMonFanStatusDescr
+      - source_indexes: [ ciscoEnvMonSupplyStatusIndex ]
+        lookup:  ciscoEnvMonSupplyStatusDescr
+      - source_indexes: [ entPhysicalIndex ]
+        lookup: entPhysicalName
+      - source_indexes: [ ifIndex ]
+        lookup: ifName
+      - source_indexes: [ ciscoMemoryPoolType ]
+        lookup: ciscoMemoryPoolName
+      - source_indexes: [ ciscoBfdSessIndex ]
+        lookup: ciscoBfdSessAddr
+      - source_indexes: [ ciscoEnvMonTemperatureStatusIndex ]
+        lookup: ciscoEnvMonTemperatureStatusDescr
+    overrides:
+      ciscoBfdSessAddr:
+        type: InetAddressIPv4
+#      gOnuOpticalInfoRxPwr:
+#        ignore: true
+#        type: Integer

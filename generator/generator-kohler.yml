@@ -1,0 +1,54 @@
+---
+auths:
+  public_v1:
+    community: public
+    security_level: noAuthNoPriv
+    version: 1
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  kohler:
+    walk:
+      - vGeneratorVoltageL1N
+      - vGeneratorVoltageL2N
+      - vGeneratorVoltageL3N
+      - vGeneratorCurrentL1
+      - vGeneratorCurrentL2
+      - vGeneratorCurrentL3
+      - vGeneratorKW
+      - vGeneratorFrequency
+      - vBatteryVolts
+      - vTotalFuelConsumption
+      - vFuelLevel
+      -  vControlerMode
+      -  vCoolantTemp
+      -  vBinaryInputs
+      -  vBinaryOutputs
+    lookups:
+#      - source_indexes: [ upsInputLineIndex ]
+#        lookup: entPhysicalName
+    overrides:
+      vBatteryVolts:
+        scale: 0.1
+      vBinaryInputs:
+#        ignore: true
+        help: "KORemote start triggered by ATS" # Override the generated HELP text provided by the MIB Description.
+        type: DisplayString
+        regex_extracts:
+          _KORemoteStart: # A new metric will be created appending this to the metricName to become metricNameTemp.
+            - regex: '^[0-9]([0-9]).*' # Regex to extract a value from the returned SNMP walks's value.
+              value: '$1' # The result will be parsed as a float64, defaults to $1.
+        
+      vBinaryOutputs:
+#        ignore: true
+        help: "ReadyToLoad is 1 when generator is running" # Override the generated HELP text provided by the MIB Description.
+        #type: gauge
+        type: DisplayString
+        regex_extracts:
+          _ReadyToLoad: # A new metric will be created appending this to the metricName to become metricNameTemp.
+            - regex: '^[0-9][0-9][0-9]([0-9]).*' # Regex to extract a value from the returned SNMP walks's value.
+              value: '$1' # The result will be parsed as a float64, defaults to $1.

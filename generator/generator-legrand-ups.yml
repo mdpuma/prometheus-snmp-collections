@@ -1,0 +1,75 @@
+---
+auths:
+  public_v1:
+    community: public
+    security_level: noAuthNoPriv
+    version: 1
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  legrand:
+    walk:
+      - upsInputCurrent
+      - upsInputVoltage # input voltage
+      - upsOutputPower
+      - upsOutputCurrent
+      - upsBatteryTemperature
+      - upsBatteryVoltage
+      - upsEstimatedMinutesRemaining
+      - upsAlarmsPresent
+      - upsEstimatedChargeRemaining
+    lookups:
+#      - source_indexes: [ upsInputLineIndex ]
+#        lookup: entPhysicalName
+    overrides:
+      upsInputCurrent:
+        scale: 0.1
+      upsOutputCurrent:
+        scale: 0.1
+      upsBatteryVoltage:
+        scale: 0.1
+  datakom:
+    walk:
+      - Mains-Total-Frequency
+      - Mains-L1
+      - Mains-L2
+      - Mains-L3
+      - Gen-L1
+      - Gen-L2
+      - Gen-L3
+      - Gen-I1
+      - Gen-I2
+      - Gen-I3
+      - Gen-Neutral
+      - Gen-Total-ActivePower
+      - Gen-Total-ReactivePower
+      - Gen-Total-ApparentPower
+      - Gen-Total-Frequency
+      - Total-Gen-kWh
+      - Genset-Mode
+      - Genset-State
+      - Battery-Voltage
+      - Engine-Temperature
+      - Fuel-Level
+      - Engine-Speed
+    overrides:
+      Fuel_Level:
+        scale: 0.1
+      Mains_Total_Frequency:
+        scale: 0.01
+      Mains-L1:
+        scale: 0.1
+      Mains-L2:
+        scale: 0.1
+      Mains-L3:
+        scale: 0.1
+      Gen-L1:
+        scale: 0.1
+      Gen-L2:
+        scale: 0.1
+      Gen-L3:
+        scale: 0.1

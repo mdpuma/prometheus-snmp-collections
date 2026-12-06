@@ -1,0 +1,20 @@
+---
+auths:
+  public_v1:
+    version: 1
+  public_v2:
+    version: 2
+
+modules:
+  mikrotik:
+    walk:
+      - hrProcessorLoad # CPU LOAD
+      - ifIndex
+      - ifDescr
+      - ifInOctets
+      - ifOutOctets
+    lookups:
+      - source_indexes: [ifIndex]
+        lookup: ifDescr
+
+    overrides:

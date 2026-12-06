@@ -1,0 +1,69 @@
+---
+auths:
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  vsolution: # vsol v1600d epon
+    walk:
+      - rxPower #  .1.3.6.1.4.1.37950.1.1.5.12.2.1.8.1.7
+      - ifInErrors
+      - ifOutErrors
+      - ifInDiscards
+      - ifOutDiscards
+      - ifHCInOctets
+      - ifHCOutOctets
+      - ifHCInUcastPkts
+      - ifHCOutUcastPkts
+      - sysUpTime
+#      - ifHCInMulticastPkts
+#      - ifHCOutMulticastPkts
+    lookups:
+      - source_indexes:
+          - opmDiagInfoPonIndex
+          - opmDiagInfoOnuIndex
+        lookup: onlineOnuAuthInfoDescription
+      - source_indexes: [ifIndex ]
+        lookup: ifName
+    overrides:
+      onlineOnuAuthInfoDescription:
+        type: DisplayString
+      rxPower:
+#        ignore: false
+        regex_extracts:
+          _dbm:
+            - regex: ^(?:[0-9\.]+ mW \((.*) dBm\))$
+              value: $1
+        type: DisplayString
+ 
+  v1600g1: # vsol v1600g1 gpon
+    walk:
+      - gOnuOpticalInfoRxPwr
+      - ifInErrors
+      - ifOutErrors
+      - ifInDiscards
+      - ifOutDiscards
+      - ifHCInOctets
+      - ifHCOutOctets
+      - ifHCInUcastPkts
+      - ifHCOutUcastPkts
+      - sysUpTime
+#      - ifHCInMulticastPkts
+#      - ifHCOutMulticastPkts
+    lookups:
+      - source_indexes: [  gOnuOpticalInfoPonInx,  gOnuOpticalInfoOnuInx ]
+        lookup: gOnuDetailInfoOnuDesc
+      - source_indexes: [ifIndex ]
+        lookup: ifName
+    overrides:
+      gOnuDetailInfoOnuDesc:
+        type: DisplayString
+      gOnuOpticalInfoRxPwr:
+        regex_extracts:
+          _dbm:
+            - regex: ^(.*)\(dBm\)$ # -4.740(dBm)
+              value: $1
+        type: DisplayString

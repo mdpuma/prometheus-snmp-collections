@@ -1,0 +1,46 @@
+---
+auths:
+  public_v1:
+    version: 1
+  public_v2:
+    version: 2
+
+modules:
+  dell_idrac:
+    walk:
+      - temperatureProbeReading # ambient/ cpu
+      - coolingDeviceStatus # fan status
+      - powerSupplyStatus # PSU status
+      - amperageProbeReading
+      - virtualDiskState # megaraid logical drive state
+      - physicalDiskState # physical drive state
+    lookups:
+      - source_indexes: [ temperatureProbechassisIndex, temperatureProbeIndex]
+        lookup:  temperatureProbeLocationName
+      - source_indexes: [ coolingDevicechassisIndex, coolingDeviceIndex ]
+        lookup:  coolingDeviceLocationName
+      - source_indexes: [ powerSupplychassisIndex, powerSupplyIndex]
+        lookup:  powerSupplyLocationName
+      - source_indexes: [ amperageProbechassisIndex, amperageProbeIndex]
+        lookup:  amperageProbeLocationName
+      - source_indexes: [ amperageProbechassisIndex, amperageProbeIndex]
+        lookup:  amperageProbeType
+      - source_indexes: [ virtualDiskNumber]
+        lookup:  virtualDiskSizeInMB
+      - source_indexes: [ physicalDiskNumber]
+        lookup:  physicalDiskDisplayName
+    overrides:
+      temperatureProbeLocationName:
+        type: DisplayString
+      coolingDeviceLocationName:
+        type: DisplayString
+      powerSupplyLocationName:
+        type: DisplayString
+      amperageProbeLocationName:
+        type: DisplayString
+      physicalDiskDisplayName:
+        type: DisplayString
+      temperatureProbeReading:
+        scale: 0.1
+      
+      

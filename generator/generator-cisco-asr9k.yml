@@ -1,0 +1,36 @@
+---
+auths:
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  ciscoasr9k:
+    walk:
+      - ifHCInOctets
+      - ifHCOutOctets
+      - ifHCInUcastPkts
+      - ifHCOutUcastPkts
+      - ifInErrors
+      - ifOutErrors
+      - ifInDiscards
+      - ifOutDiscards
+      - cpmCPUTotal1minRev
+      - cempMemPoolHCUsed
+      - ipCidrRouteNumber
+      - entSensorValue
+      - cipMacHCSwitchedBytes
+      - cbgpPeer2AcceptedPrefixes
+      - cbgpPeer2InUpdates
+      - cbgpPeer2OutUpdates
+      - cbgpPeer2FsmEstablishedTime
+    lookups:
+      - source_indexes: [ entPhysicalIndex ]
+        lookup: entPhysicalName
+      - source_indexes: [ ifIndex ]
+        lookup: ifName
+      - source_indexes: [ ciscoMemoryPoolType ]
+        lookup: ciscoMemoryPoolName
+    overrides:
